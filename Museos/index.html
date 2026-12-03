@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visitas a Museos</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header-logo">
+      <img src="INEGI-logo.jpg" alt="Logo INEGI" class="logo">
+    </header>
+    <h1>Visitas a Museos</h1>
+
+    <section id="filtros">
+      <div class="grid">
+        <div class="field date-field">
+          <label>Inicio:</label>
+          <div class="input-wrap">
+            <input type="date" id="f_inicio">
+            <button class="reset-date" data-target="f_inicio">×</button>
+          </div>
+        </div>
+        <div class="field date-field">
+          <label>Fin:</label>
+          <div class="input-wrap">
+            <input type="date" id="f_fin">
+            <button class="reset-date" data-target="f_fin">×</button>
+          </div>
+        </div>
+        <div class="field"><label>Motivos:</label><select id="motivo"></select></div>
+        <div class="field"><label>Lenguas:</label><select id="lengua"></select></div>
+        <div class="field"><label>Nacionalidad:</label><select id="nacionalidad"></select></div>
+        <div class="field"><label>Residencia:</label><select id="residencia"></select></div>
+        <div class="field"><label>Frecuencia:</label><select id="frecuencia"></select></div>
+        <div class="field"><label>Estudios:</label><select id="estudios"></select></div>
+      </div>
+
+      <div class="acciones">
+        <button id="btn_limpiar" class="btn secondary">Limpiar</button>
+        <button id="btn_buscar" class="btn primary">Buscar</button>
+      </div>
+    </section>
+
+    <!-- Listado de filtros -->
+    <div class="row mb-3" id="bloqueFiltros">
+      <div class="col-12">
+        <div class="p-3 bg-light rounded" id="listadoFiltros">
+          <div class="row" id="listadoFila">
+            <div class="col-12 col-md-6 small"><strong>Inicio:</strong> <span id="lbl_inicio"></span></div>
+            <div class="col-12 col-md-6 small"><strong>Fin:</strong> <span id="lbl_fin"></span></div>
+            <div class="col-12 col-md-6 small mt-2"><strong>Residencia:</strong> <span id="lbl_residencia"></span></div>
+            <div class="col-12 col-md-6 small mt-2"><strong>Frecuencia:</strong> <span id="lbl_frecuencia"></span></div>
+            <div class="col-12 col-md-6 small mt-2"><strong>Estudios:</strong> <span id="lbl_estudios"></span></div>
+            <div class="col-12 col-md-6 small mt-2"><strong>Lenguas:</strong> <span id="lbl_lengua"></span></div>
+            <div class="col-12 col-md-6 small mt-2"><strong>Motivos:</strong> <span id="lbl_motivo"></span></div>
+            <div class="col-12 col-md-6 small mt-2"><strong>Nacionalidad:</strong> <span id="lbl_nacionalidad"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cinta de resumen -->
+    <section id="cinta">
+      <div class="ribbon" id="ribbon">
+        <div class="pill"><div class="num" id="totales">4000</div><div class="label">Visitas Totales</div></div>
+        <div class="pill"><div class="num" id="nacionales">160</div><div class="label">Visitas Nacionales</div></div>
+        <div class="pill"><div class="num" id="extranjeros">3840</div><div class="label">Visitas Extranjeros</div></div>
+        <div class="pill"><div class="text" id="lengua_top">Islandes</div><div class="label">Lengua más hablada</div></div>
+        <div class="pill"><div class="text" id="motivo_top">Aprender</div><div class="label">Motivo</div></div>
+      </div>
+    </section>
+
+    <section id="tabs">
+      <div class="tabs">
+        <button class="tab active" data-tab="visitas">Visitas</button>
+        <button class="tab" data-tab="pais">País</button>
+      </div>
+      <div class="tabcontent active" id="tab_visitas">
+        <table id="tabla">
+          <thead>
+            <tr>
+              <th>Sexo</th><th>Edad</th><th>País de residencia</th><th>Nacionalidad</th>
+              <th>Estudios</th><th>Grado</th><th>1ra Lengua</th><th>2da Lengua</th>
+              <th>Frecuencia</th><th>Motivo de visita</th><th>Medio de Transporte</th>
+              <th>Tiempo de Traslado</th><th>Tipo de acompañante</th><th>Tamaño grupo</th><th>Menores de 12</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="tabcontent" id="tab_pais">
+        <table id="tabla_pais">
+          <thead>
+            <tr>
+              <th>País</th>
+              <th>Residentes</th>
+              <th>Visitantes</th>
+              <th>1er Lengua</th>
+              <th>2da Lengua</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="filtros.js"></script>
+</body>
+</html>
+
+
